@@ -1,0 +1,18 @@
+name: Share a real-device gotcha
+description: A problem you hit on a physical device, and the fix.
+labels: [gotcha]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong
+      description: What you did, on which iOS version, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: The fix
+      description: What made it work. Links to issues or docs help.
+    validations:
+      required: true

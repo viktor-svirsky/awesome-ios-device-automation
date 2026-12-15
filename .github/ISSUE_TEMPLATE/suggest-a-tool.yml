@@ -1,0 +1,35 @@
+name: Suggest a tool
+description: Propose a tool or guide for the list.
+labels: [suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The repository itself, not a fork, mirror or package page.
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: input
+    id: real-device
+    attributes:
+      label: Where its docs say it works on physical iPhones or iPads
+      description: A link to the README section or docs page.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: What it does, and why someone would pick it over what's already listed. Have you used it?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: It is open source (an OSI license, not source-available) or Apple's own documentation.
+          required: true
+        - label: It is not archived and has a commit in the last 12 months.
+          required: true

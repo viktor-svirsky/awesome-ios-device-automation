@@ -81,6 +81,8 @@ Lessons that the tools' docs tend to leave out.
 
 **On macOS, a cabled device's WebDriverAgent is reachable without iproxy.** When WebDriverAgent's log says it serves on `127.0.0.1:8100`, it is still reachable through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
 
+**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had. To inspect a running app, open a session without `bundleId`, then activate the app with `POST /session/<id>/wda/apps/activate`.
+
 **Tap by accessibility ID, not by coordinates.** A notification banner can arrive between your screenshot and your tap and open another app. Find elements by accessibility ID and check the active app after each step.
 
 ## Not for real iOS devices
@@ -90,3 +92,7 @@ Popular tools that people often expect to work on physical iPhones, but don't ye
 - [Maestro](https://github.com/mobile-dev-inc/Maestro) - Flows run on the iOS Simulator; physical iOS devices are not yet supported.
 - [Detox](https://github.com/wix/Detox) - Runs on Android devices, but on iOS only in the Simulator.
 - [mobile-use](https://github.com/minitap-ai/mobile-use) - AI agent for phones; supports physical Android devices but not yet physical iPhones.
+
+## Contributing
+
+Suggestions are welcome: [suggest a tool](https://github.com/viktor-svirsky/awesome-ios-device-automation/issues/new?template=suggest-a-tool.yml) or [share a gotcha](https://github.com/viktor-svirsky/awesome-ios-device-automation/issues/new?template=share-a-gotcha.yml). Read the [contribution guidelines](CONTRIBUTING.md) first.
