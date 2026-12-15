@@ -2,6 +2,8 @@
 
 > Open-source tools for driving real iPhones and iPads from tests, CI and AI agents.
 
+New to this? The [getting-started guide](docs/getting-started.md) drives a real iPhone with nothing but WebDriverAgent and `curl`.
+
 Simulators are easy to script. Real devices are not: they need signing, pairing, a tunnel on iOS 17 and later, and a test runner on the device itself. This list covers only tools that work on physical devices and says why each one is here. An audit on every change and every week catches projects that were archived, moved or abandoned.
 
 ## Contents
@@ -83,7 +85,7 @@ Lessons that the tools' docs tend to leave out.
 
 **On macOS, a cabled device's WebDriverAgent is reachable without iproxy.** When WebDriverAgent's log says it serves on `127.0.0.1:8100`, it is still reachable through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
 
-**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had. To inspect a running app, open a session without `bundleId`, then activate the app with `POST /session/<id>/wda/apps/activate`.
+**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had. Pass `"forceAppLaunch": false` with it, or open the session without `bundleId` and bring the app forward with `POST /session/<id>/wda/apps/activate`.
 
 **Tap by accessibility ID, not by coordinates.** A notification banner can arrive between your screenshot and your tap and open another app. Find elements by accessibility ID and check the active app after each step.
 
