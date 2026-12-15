@@ -24,6 +24,7 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [Appium XCUITest driver](https://github.com/appium/appium-xcuitest-driver) - Appium's iOS driver; installs and manages WebDriverAgent for you and has the most complete real-device setup guide.
 - [EarlGrey 2](https://github.com/google/EarlGrey/tree/earlgrey2) - Google's UI testing framework; it synchronizes with the app's run loop and network, so tests need fewer sleeps.
 - [KIF](https://github.com/kif-framework/KIF) - In-process UI tests driven through the accessibility layer; runs as an ordinary XCTest bundle, so it works wherever XCTest does.
+- [Appium Inspector](https://github.com/appium/appium-inspector) - GUI for browsing a running app's element tree and trying locators, on any device an Appium session can reach.
 
 ## Device control libraries and CLIs
 
@@ -45,6 +46,7 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [agent-device](https://github.com/callstack/agent-device) - CLI, MCP server and Node.js API from Callstack for agents to drive and verify apps on physical devices, locally or in CI.
 - [Appium MCP](https://github.com/appium/appium-mcp) - Appium's MCP server; one tool downloads and signs WebDriverAgent for a real iPhone.
 - [Midscene](https://github.com/web-infra-dev/midscene) - Vision-driven automation that describes steps in natural language; drives iOS devices through WebDriverAgent.
+- [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) - A $7 ESP32-S3 board sees the screen over AirPlay and taps as a USB or Bluetooth HID device, so a vision model can use an iPhone with no Mac, developer account or WebDriverAgent.
 
 ## Client libraries
 
