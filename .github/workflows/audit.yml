@@ -55,3 +55,15 @@ jobs:
       - name: Fail if the audit could not finish
         if: steps.audit.outputs.status != '0' && steps.audit.outputs.status != '1'
         run: exit 1
+
+  keepalive:
+    # GitHub turns off scheduled workflows after 60 days without repository activity;
+    # re-enabling through the API resets that clock without a dummy commit.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/audit.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
