@@ -2,7 +2,7 @@
 
 > Open-source tools for driving real iPhones and iPads from tests, CI and AI agents.
 
-New to this? The [getting-started guide](docs/getting-started.md) drives a real iPhone with nothing but WebDriverAgent and `curl`.
+New to this? The [getting-started guide](docs/getting-started.md) drives a real iPhone with nothing but WebDriverAgent and `curl`, and [Choosing a tool](docs/choosing-a-tool.md) compares what each tool needs: host OS, Xcode, what runs on the device, and iOS 17+ support.
 
 Simulators are easy to script. Real devices are not: they need signing, pairing, a tunnel on iOS 17 and later, and a test runner on the device itself. This list covers only tools that work on physical devices and says why each one is here. An audit on every change and every week catches projects that were archived, moved or abandoned.
 
