@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Test the audit script
+        run: python3 -m unittest discover -s tests -v
+      - name: Lint the list
+        # awesome-lint finds the GitHub repo through the branch's remote, which checkout leaves unset.
+        run: |
+          branch=$(git branch --show-current)
+          if [ -n "$branch" ]; then git config "branch.$branch.remote" origin; fi
+          npx --yes awesome-lint@2
+      - name: Audit the entries
+        run: python3 scripts/audit.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

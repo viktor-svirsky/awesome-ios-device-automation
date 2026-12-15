@@ -1,0 +1,92 @@
+<h1>Awesome iOS Device Automation <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a></h1>
+
+> Open-source tools for driving real iPhones and iPads from tests, CI and AI agents.
+
+Simulators are easy to script. Real devices are not: they need signing, pairing, a tunnel on iOS 17 and later, and a test runner on the device itself. This list covers only tools that work on physical devices and says why each one is here. An audit on every change and every week catches projects that were archived, moved or abandoned.
+
+## Contents
+
+- [UI automation](#ui-automation)
+- [Device control libraries and CLIs](#device-control-libraries-and-clis)
+- [Connection plumbing](#connection-plumbing)
+- [AI agents and MCP servers](#ai-agents-and-mcp-servers)
+- [Client libraries](#client-libraries)
+- [Device farms and test runners](#device-farms-and-test-runners)
+- [Performance and debugging](#performance-and-debugging)
+- [Documentation](#documentation)
+- [Real-device gotchas](#real-device-gotchas)
+- [Not for real iOS devices](#not-for-real-ios-devices)
+
+## UI automation
+
+- [WebDriverAgent](https://github.com/appium/appium-ios/tree/main/packages/webdriveragent) - XCTest-based server that runs on the device and exposes taps, swipes, typing and the accessibility tree over HTTP; many of the tools below build on it. Now developed in Appium's iOS monorepo.
+- [Appium](https://github.com/appium/appium) - The WebDriver server that most cross-platform mobile test suites run against.
+- [Appium XCUITest driver](https://github.com/appium/appium-xcuitest-driver) - Appium's iOS driver; installs and manages WebDriverAgent for you and has the most complete real-device setup guide.
+- [EarlGrey 2](https://github.com/google/EarlGrey/tree/earlgrey2) - Google's UI testing framework; it synchronizes with the app's run loop and network, so tests need fewer sleeps.
+- [KIF](https://github.com/kif-framework/KIF) - In-process UI tests driven through the accessibility layer; runs as an ordinary XCTest bundle, so it works wherever XCTest does.
+
+## Device control libraries and CLIs
+
+- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) - The original cross-platform C library and tools for talking to iOS devices without Xcode.
+- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) - Pure Python implementation of the device services, with iOS 17+ tunnels, developer image mounting, syslog and screenshots on macOS, Linux and Windows.
+- [go-ios](https://github.com/danielpaulus/go-ios) - Single Go binary that installs apps, runs XCTest and WebDriverAgent, and starts the iOS 17+ tunnel on any OS.
+- [idevice](https://github.com/jkcoxson/idevice) - Rust library for the same device services, with C and C++ bindings.
+- [idb](https://github.com/meta/idb) - Meta's CLI and gRPC companion for automating simulators and devices from macOS.
+
+## Connection plumbing
+
+- [usbmuxd](https://github.com/libimobiledevice/usbmuxd) - Open-source daemon that multiplexes TCP connections to devices over USB, for Linux hosts.
+- [netmuxd](https://github.com/jkcoxson/netmuxd) - A usbmuxd reimplementation that also reaches devices over the network, useful for headless Linux runners.
+- [usbmuxd2](https://github.com/tihmstar/usbmuxd2) - C++ rewrite of usbmuxd with Wi-Fi device support.
+
+## AI agents and MCP servers
+
+- [mobile-mcp](https://github.com/mobile-next/mobile-mcp) - MCP server that lets an agent see the screen and act on iOS and Android, simulators and real devices alike.
+- [agent-device](https://github.com/callstack/agent-device) - CLI, MCP server and Node.js API from Callstack for agents to drive and verify apps on physical devices, locally or in CI.
+- [Appium MCP](https://github.com/appium/appium-mcp) - Appium's MCP server; one tool downloads and signs WebDriverAgent for a real iPhone.
+- [Midscene](https://github.com/web-infra-dev/midscene) - Vision-driven automation that describes steps in natural language; drives iOS devices through WebDriverAgent.
+
+## Client libraries
+
+- [facebook-wda](https://github.com/openatx/facebook-wda) - Python client for WebDriverAgent, for scripts that don't need the whole Appium stack.
+- [Appium Python client](https://github.com/appium/python-client) - Official Python client for Appium servers.
+
+## Device farms and test runners
+
+- [GADS](https://github.com/shamanec/GADS) - Self-hosted device farm for remote control and Appium runs on real iOS and Android devices, built on go-ios.
+- [mcloud](https://github.com/zebrunner/mcloud) - Self-hosted device farm for Appium tests and remote manual access to physical iOS and Android devices.
+- [xctestrunner](https://github.com/google/xctestrunner) - Runs prebuilt XCTest and XCUITest bundles on a simulator or a real device, without the Xcode project.
+
+## Performance and debugging
+
+- [py-ios-device](https://github.com/YueChen-C/py-ios-device) - Reads CPU, GPU, memory, FPS and network metrics from a real device through the Instruments protocol.
+- [ios-webkit-debug-proxy](https://github.com/google/ios-webkit-debug-proxy) - Exposes Safari and web views on a device over the WebKit remote debugging protocol, for testing hybrid apps.
+
+## Documentation
+
+- [XCUIAutomation](https://developer.apple.com/documentation/xcuiautomation) - Apple's UI automation API that WebDriverAgent and every XCUITest runner build on.
+- [Enabling Developer Mode on a device](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) - Required since iOS 16 before a device runs any development build or test runner.
+- [Running tests and interpreting results](https://developer.apple.com/documentation/xcode/running-tests-and-interpreting-results) - How Xcode and `xcodebuild` run tests on devices.
+- [Appium real-device configuration](https://appium.github.io/appium-xcuitest-driver/latest/preparation/real-device-config/) - The clearest guide to signing WebDriverAgent for a physical device.
+
+## Real-device gotchas
+
+Lessons that the tools' docs tend to leave out.
+
+**iOS 17 and later need a tunnel for developer services.** Screenshots, app launching, test runs and the like moved behind RemoteXPC over a network tunnel. Tools without iOS 17 support fail on new devices even when USB is fine. With go-ios, run `sudo ios tunnel start`; pymobiledevice3 sets one up for each command.
+
+**Free Apple IDs are limited.** A free team can have only 3 apps installed per device and its builds expire after 7 days, and WebDriverAgent counts as one app. Use a paid team for anything long-running.
+
+**Keep the bundle ID stable.** Changing WebDriverAgent's bundle ID forces new provisioning; reuse one your team already has a profile for.
+
+**On macOS, a cabled device's WebDriverAgent is reachable without iproxy.** When WebDriverAgent's log says it serves on `127.0.0.1:8100`, it is still reachable through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
+
+**Tap by accessibility ID, not by coordinates.** A notification banner can arrive between your screenshot and your tap and open another app. Find elements by accessibility ID and check the active app after each step.
+
+## Not for real iOS devices
+
+Popular tools that people often expect to work on physical iPhones, but don't yet. Each one says so in its README.
+
+- [Maestro](https://github.com/mobile-dev-inc/Maestro) - Flows run on the iOS Simulator; physical iOS devices are not yet supported.
+- [Detox](https://github.com/wix/Detox) - Runs on Android devices, but on iOS only in the Simulator.
+- [mobile-use](https://github.com/minitap-ai/mobile-use) - AI agent for phones; supports physical Android devices but not yet physical iPhones.
