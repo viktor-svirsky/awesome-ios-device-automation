@@ -76,6 +76,41 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(problems, [])
 
 
+GUIDE = """
+See [the list](../README.md), [Apple](https://ok.example/doc), [gone](https://bad.example) and [a section](#setup).
+A [missing page](missing.md) and [the list again](../README.md#contents).
+
+```sh
+curl http://192.168.1.20:8100/status
+echo "[not a link](https://in-code.example)"
+```
+"""
+
+
+class DocsTest(unittest.TestCase):
+    def test_reports_broken_links_in_guides_but_not_in_code_blocks(self):
+        healthy = {name: repo(name) for name in ("owner/a", "owner/b", "owner/c")}
+        checked = []
+
+        def get_status(url):
+            checked.append(url)
+            return 404 if url == "https://bad.example" else 200
+
+        problems = audit.audit(
+            README,
+            lambda name, branch: healthy.get(name),
+            get_status,
+            NOW,
+            docs=[("docs/guide.md", GUIDE)],
+            exists=lambda path: path == "README.md",
+        )
+        self.assertEqual(
+            problems,
+            ["docs/guide.md: https://bad.example: HTTP 404", "docs/guide.md: missing.md: no such file"],
+        )
+        self.assertNotIn("https://in-code.example", checked)
+
+
 class MainTest(unittest.TestCase):
     def run_main(self, get_repo):
         out = io.StringIO()

@@ -26,7 +26,7 @@ Every pull request runs:
 
 - `python3 -m unittest discover -s tests`, the tests for the audit script.
 - `npx awesome-lint`, the [awesome list](https://github.com/sindresorhus/awesome) style rules.
-- `python3 scripts/audit.py`, which fails if any GitHub entry is missing, archived or moved, or has had no commit in 12 months, or if any other link returns an HTTP error.
+- `python3 scripts/audit.py`, which fails if any GitHub entry is missing, archived or moved, or has had no commit in 12 months, or if any other link, in the list or in a guide under `docs/`, is broken.
 
 The audit also runs every Monday and opens an issue when an entry goes bad. Such an entry is fixed or removed.
 

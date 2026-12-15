@@ -9,6 +9,7 @@ import http.client
 import json
 import os
 import pathlib
+import posixpath
 import re
 import sys
 import time
@@ -17,6 +18,8 @@ import urllib.request
 
 STALE_AFTER = datetime.timedelta(days=365)
 ENTRY = re.compile(r"^\s*- \[[^\]]+\]\((?P<url>[^)\s]+)\)", re.MULTILINE)
+LINK = re.compile(r"\[[^\]]*\]\((?P<url>[^)\s]+)\)")
+CODE_BLOCK = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 GITHUB_REPO = re.compile(
     r"^https://github\.com/(?P<owner>[\w.-]+)/(?P<name>[\w.-]+)(?:/tree/(?P<branch>[\w.-]+)/?$)?"
 )
@@ -39,8 +42,19 @@ def links(markdown):
     return repos, urls
 
 
-def audit(markdown, get_repo, get_status, now):
-    """get_repo(owner/name, branch) returns {full_name, archived, last_commit},
+def doc_links(markdown):
+    """Every markdown link outside code blocks, in order, each once."""
+    found = []
+    for match in LINK.finditer(CODE_BLOCK.sub("", markdown)):
+        if match["url"] not in found:
+            found.append(match["url"])
+    return found
+
+
+def audit(markdown, get_repo, get_status, now, docs=(), exists=os.path.exists):
+    """docs is a list of (path, markdown) for guides, whose links are checked
+    too: web links by status, relative links by exists(path from the repo root).
+    get_repo(owner/name, branch) returns {full_name, archived, last_commit},
     last_commit being on the given branch or else the default one, or None if
     the repo doesn't exist; get_status(url) returns the final HTTP status (0 if the
     host can't be reached)."""
@@ -65,6 +79,20 @@ def audit(markdown, get_repo, get_status, now):
             problems.append(f"{url}: unreachable")
         elif status >= 400:
             problems.append(f"{url}: HTTP {status}")
+    for path, text in docs:
+        for url in doc_links(text):
+            if url.startswith("#"):
+                continue
+            if url.startswith(("http://", "https://")):
+                status = get_status(url)
+                if status == 0:
+                    problems.append(f"{path}: {url}: unreachable")
+                elif status >= 400:
+                    problems.append(f"{path}: {url}: HTTP {status}")
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), url.split("#")[0]))
+            if not exists(target):
+                problems.append(f"{path}: {url}: no such file")
     return problems
 
 
@@ -116,9 +144,9 @@ def http_status(url, attempts=3):
     return status
 
 
-def main(markdown, get_repo, get_status, now):
+def main(markdown, get_repo, get_status, now, docs=(), exists=os.path.exists):
     try:
-        problems = audit(markdown, get_repo, get_status, now)
+        problems = audit(markdown, get_repo, get_status, now, docs, exists)
     except Exception as error:  # noqa: BLE001 - any failure means "couldn't check", not "found problems"
         print(f"The audit could not finish: {error!r}")
         return 2
@@ -130,6 +158,7 @@ def main(markdown, get_repo, get_status, now):
 
 
 if __name__ == "__main__":
-    readme = pathlib.Path(__file__).resolve().parent.parent / "README.md"
+    root = pathlib.Path(__file__).resolve().parent.parent
+    docs = [(str(p.relative_to(root)), p.read_text()) for p in sorted(root.glob("docs/**/*.md"))]
     now = datetime.datetime.now(datetime.timezone.utc)
-    sys.exit(main(readme.read_text(), github_repo, http_status, now))
+    sys.exit(main((root / "README.md").read_text(), github_repo, http_status, now, docs, lambda path: (root / path).exists()))
