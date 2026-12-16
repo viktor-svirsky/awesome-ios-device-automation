@@ -1,0 +1,7 @@
+title: Awesome iOS Device Automation
+description: Open-source tools for driving real iPhones and iPads from tests, CI and AI agents, with guides and real-device gotchas.
+theme: jekyll-theme-cayman
+exclude:
+  - scripts
+  - tests
+  - .github
