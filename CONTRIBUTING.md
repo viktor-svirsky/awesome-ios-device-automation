@@ -22,7 +22,7 @@ Commercial device clouds are out of scope.
 
 ## Checks
 
-Every pull request runs:
+Every pull request runs these; `scripts/check.sh` runs them all locally (set `GITHUB_TOKEN` to avoid API rate limits):
 
 - `python3 -m unittest discover -s tests`, the tests for the audit script.
 - `npx awesome-lint`, the [awesome list](https://github.com/sindresorhus/awesome) style rules.
