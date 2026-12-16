@@ -2,12 +2,11 @@
 
 > Open-source tools for driving real iPhones and iPads from tests, CI and AI agents.
 
-New to this? The [getting-started guide](docs/getting-started.md) drives a real iPhone with nothing but WebDriverAgent and `curl`, and [Choosing a tool](docs/choosing-a-tool.md) compares what each tool needs: host OS, Xcode, what runs on the device, and iOS 17+ support.
-
 Simulators are easy to script. Real devices are not: they need signing, pairing, a tunnel on iOS 17 and later, and a test runner on the device itself. This list covers only tools that work on physical devices and says why each one is here. An audit on every change and every week catches projects that were archived, moved or abandoned.
 
 ## Contents
 
+- [Guides](#guides)
 - [UI automation](#ui-automation)
 - [Device control libraries and CLIs](#device-control-libraries-and-clis)
 - [Connection plumbing](#connection-plumbing)
@@ -18,6 +17,11 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [Documentation](#documentation)
 - [Real-device gotchas](#real-device-gotchas)
 - [Not for real iOS devices](#not-for-real-ios-devices)
+
+## Guides
+
+- [Getting started](https://github.com/viktor-svirsky/awesome-ios-device-automation/blob/main/docs/getting-started.md) - Drive a real iPhone with nothing but WebDriverAgent and `curl`, from Developer Mode to the first tap.
+- [Choosing a tool](https://github.com/viktor-svirsky/awesome-ios-device-automation/blob/main/docs/choosing-a-tool.md) - What each tool needs: host OS, Xcode, what runs on the device, and iOS 17+ support.
 
 ## UI automation
 
