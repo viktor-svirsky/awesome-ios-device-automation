@@ -19,6 +19,7 @@ Checked on 2026-12-15. Open an issue or a pull request when something changes.
 | [agent-device](https://github.com/callstack/agent-device) | macOS | Yes | Its own signed XCTest runner | CLI, MCP server, Node.js API | Not stated | MIT |
 | [Appium MCP](https://github.com/appium/appium-mcp) | macOS | Yes | WebDriverAgent, signed by one of its tools | MCP server | Not stated | Apache-2.0 |
 | [Midscene](https://github.com/web-infra-dev/midscene) | macOS | Yes | WebDriverAgent 7 or later, reached through iproxy | JavaScript SDK, YAML runner, GUI | Not stated | MIT |
+| [mirroir-mcp](https://github.com/jfarcand/mirroir-mcp) | macOS 15 or later | Not stated | Nothing; it works through macOS iPhone Mirroring | MCP server, CLI, VNC viewer | Not stated | Apache-2.0 |
 | [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) | None needed; its CLI is optional | No | An ESP32-S3 board plugged into the iPhone, and its iPhone app | iPhone app, CLI, MCP server | Yes, iOS 16.4+ | MIT |
 
 ## How to pick
@@ -42,4 +43,5 @@ Checked on 2026-12-15. Open an issue or a pull request when something changes.
 - agent-device: [installation](https://agent-device.dev/docs/installation)
 - Appium MCP: [README](https://github.com/appium/appium-mcp#readme)
 - Midscene: [iOS getting started](https://www.midscenejs.com/ios-getting-started)
+- mirroir-mcp: [README](https://github.com/jfarcand/mirroir-mcp#readme)
 - ESP32 iPhone Agent: [README](https://github.com/onehumanbeing/esp32-iphone-agent#readme)
