@@ -60,6 +60,7 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [GADS](https://github.com/shamanec/GADS) - Self-hosted device farm for remote control and Appium runs on real iOS and Android devices, built on go-ios.
 - [mcloud](https://github.com/zebrunner/mcloud) - Self-hosted device farm for Appium tests and remote manual access to physical iOS and Android devices.
 - [xctestrunner](https://github.com/google/xctestrunner) - Runs prebuilt XCTest and XCUITest bundles on a simulator or a real device, without the Xcode project.
+- [Appium device farm](https://github.com/AppiumTestDistribution/appium-device-farm) - Appium plugin that pools the real iOS and Android devices attached to one or more hosts and gives each session a free one; version 12 removed its manual remote control.
 
 ## Performance and debugging
 
