@@ -5,3 +5,8 @@ exclude:
   - scripts
   - tests
   - .github
+url: https://viktor-svirsky.github.io
+baseurl: /awesome-ios-device-automation
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
