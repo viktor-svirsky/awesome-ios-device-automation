@@ -71,7 +71,8 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [XCUIAutomation](https://developer.apple.com/documentation/xcuiautomation) - Apple's UI automation API that WebDriverAgent and every XCUITest runner build on.
 - [Enabling Developer Mode on a device](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) - Required since iOS 16 before a device runs any development build or test runner.
 - [Running tests and interpreting results](https://developer.apple.com/documentation/xcode/running-tests-and-interpreting-results) - How Xcode and `xcodebuild` run tests on devices.
-- [Appium real-device configuration](https://appium.github.io/appium-xcuitest-driver/latest/preparation/real-device-config/) - The clearest guide to signing WebDriverAgent for a physical device.
+- [Appium device setup](https://appium.github.io/appium-xcuitest-driver/latest/getting-started/device-setup/) - What a physical device needs before WebDriverAgent can drive it, including Developer Mode and UI automation.
+- [Appium provisioning profiles](https://appium.github.io/appium-xcuitest-driver/latest/getting-started/provisioning-profile/) - The clearest guide to signing WebDriverAgent for a physical device.
 
 ## Real-device gotchas
 
@@ -83,9 +84,9 @@ Lessons that the tools' docs tend to leave out.
 
 **Keep the bundle ID stable.** Changing WebDriverAgent's bundle ID forces new provisioning; reuse one your team already has a profile for.
 
-**On macOS, a cabled device's WebDriverAgent is reachable without iproxy.** When WebDriverAgent's log says it serves on `127.0.0.1:8100`, it is still reachable through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
+**On macOS, WebDriverAgent is reachable without iproxy.** WebDriverAgent logs `127.0.0.1:8100` when the device has no Wi-Fi IPv4 address. It is still reachable, as it is when its Wi-Fi address isn't, through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
 
-**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had. Pass `"forceAppLaunch": false` with it, or open the session without `bundleId` and bring the app forward with `POST /session/<id>/wda/apps/activate`.
+**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had, and ending the session terminates it. Pass `"forceAppLaunch": false` and `"shouldTerminateApp": false` with it, or open the session without `bundleId` and bring the app forward with `POST /session/<id>/wda/apps/activate`.
 
 **Tap by accessibility ID, not by coordinates.** A notification banner can arrive between your screenshot and your tap and open another app. Find elements by accessibility ID and check the active app after each step.
 
