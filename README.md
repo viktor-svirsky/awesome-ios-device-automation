@@ -83,7 +83,7 @@ Lessons that the tools' docs tend to leave out.
 
 **Free Apple IDs are limited.** A free team can have only 3 apps installed per device and its builds expire after 7 days, and WebDriverAgent counts as one app. Use a paid team for anything long-running.
 
-**Turn on Enable UI Automation.** Besides Developer Mode, a device needs Settings → Developer → Enable UI Automation before WebDriverAgent can drive it; see Appium's device setup under [Documentation](#documentation).
+**Turn on Enable UI Automation.** Besides Developer Mode, a device needs Settings → Developer → Enable UI Automation before WebDriverAgent can drive it; Appium's device setup guide, listed above, covers it.
 
 **Developer services need the developer disk image.** Screenshots, location simulation and process monitoring fail until it is mounted; Xcode does it when the device is first used for development, and `pymobiledevice3 mounter auto-mount` does it without Xcode.
 
