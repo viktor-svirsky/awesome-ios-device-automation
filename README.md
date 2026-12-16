@@ -22,6 +22,7 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 
 - [Getting started](https://github.com/viktor-svirsky/awesome-ios-device-automation/blob/main/docs/getting-started.md) - Drive a real iPhone with nothing but WebDriverAgent and `curl`, from Developer Mode to the first tap.
 - [Choosing a tool](https://github.com/viktor-svirsky/awesome-ios-device-automation/blob/main/docs/choosing-a-tool.md) - What each tool needs: host OS, Xcode, what runs on the device, and iOS 17+ support.
+- [Troubleshooting](https://github.com/viktor-svirsky/awesome-ios-device-automation/blob/main/docs/troubleshooting.md) - Common signing, install and connection errors on real devices, with fixes and sources.
 
 ## UI automation
 
