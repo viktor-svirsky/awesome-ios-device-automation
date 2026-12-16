@@ -35,7 +35,7 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 ## Device control libraries and CLIs
 
 - [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) - The original cross-platform C library and tools for talking to iOS devices without Xcode.
-- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) - Pure Python implementation of the device services, with iOS 17+ tunnels, developer image mounting, syslog and screenshots on macOS, Linux and Windows.
+- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) - Pure Python implementation of the device services, with iOS 17+ tunnels, developer image mounting, syslog, screenshots and HID taps on macOS, Linux and Windows; on iOS 27 and later it also mirrors and controls the screen in a browser.
 - [go-ios](https://github.com/danielpaulus/go-ios) - Single Go binary that installs apps, runs XCTest and WebDriverAgent, and starts the iOS 17+ tunnel on any OS.
 - [idevice](https://github.com/jkcoxson/idevice) - Rust library for the same device services, with C and C++ bindings.
 - [idb](https://github.com/meta/idb) - Meta's CLI and gRPC companion for automating simulators and devices from macOS.
