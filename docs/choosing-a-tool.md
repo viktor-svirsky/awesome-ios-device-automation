@@ -9,7 +9,7 @@ Checked on 2026-12-15. Open an issue or a pull request when something changes.
 | Tool | Host OS | Xcode on the host | What drives the device | Interface | iOS 17+ | License |
 | --- | --- | --- | --- | --- | --- | --- |
 | [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) | macOS, Linux, Windows | No | Nothing; a developer image for screenshots | C library, CLI | Not stated | LGPL-2.1 |
-| [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) | macOS, Linux, Windows | No | Nothing | Python CLI and API | Yes, builds the tunnel itself | GPL-3.0 |
+| [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) | macOS, Linux, Windows | No | Nothing | Python CLI and API; a browser screen viewer with touch on iOS 27+ | Yes, builds the tunnel itself | GPL-3.0 |
 | [go-ios](https://github.com/danielpaulus/go-ios) | macOS, Linux, Windows | No | WebDriverAgent, only for UI control | CLI, Go module | Yes, `sudo ios tunnel start` | MIT |
 | [idevice](https://github.com/jkcoxson/idevice) | Not stated | Not stated | An XCTest runner such as WebDriverAgent, only for UI control | Rust library, CLI, C and C++ bindings | Tunnel and RSD services, no version named | MIT |
 | [idb](https://github.com/meta/idb) | macOS for the companion; the client runs anywhere | Yes, Xcode 26+ | Nothing documented | CLI, Python client, gRPC | Not stated | MIT |
@@ -32,7 +32,7 @@ Checked on 2026-12-15. Open an issue or a pull request when something changes.
 ## Sources
 
 - libimobiledevice: [README](https://github.com/libimobiledevice/libimobiledevice#readme)
-- pymobiledevice3: [README](https://github.com/doronz88/pymobiledevice3#readme), [iOS 17+ tunnels](https://github.com/doronz88/pymobiledevice3/blob/master/docs/guides/ios17-tunnels.md), [CLI recipes, HID input](https://github.com/doronz88/pymobiledevice3/blob/master/docs/guides/cli-recipes.md#hid-input)
+- pymobiledevice3: [README](https://github.com/doronz88/pymobiledevice3#readme), [iOS 17+ tunnels](https://github.com/doronz88/pymobiledevice3/blob/master/docs/guides/ios17-tunnels.md), [CLI recipes, HID input](https://github.com/doronz88/pymobiledevice3/blob/master/docs/guides/cli-recipes.md#hid-input), [screen mirroring](https://github.com/doronz88/pymobiledevice3/blob/master/docs/guides/screen-mirroring.md)
 - go-ios: [README](https://github.com/danielpaulus/go-ios#readme)
 - idevice: [README](https://github.com/jkcoxson/idevice#readme)
 - idb: [installation](https://github.com/meta/idb/blob/main/website/docs/idb/installation.mdx), [overview](https://github.com/meta/idb/blob/main/website/docs/idb/overview.mdx)
