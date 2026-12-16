@@ -25,7 +25,7 @@ Checked on 2026-12-15. Open an issue or a pull request when something changes.
 ## How to pick
 
 - **CI on Linux.** go-ios or pymobiledevice3 handle the device and the iOS 17+ tunnel without a Mac. For UI control, go-ios installs and starts WebDriverAgent (`ios ui install wda` with a `.p12` certificate and a provisioning profile, then `ios runwda`). Appium also runs on Linux with a preinstalled WebDriverAgent, for devices on iOS 18 or later.
-- **An AI agent on a Mac.** Appium MCP if you already use Appium; agent-device if you want one tool for iOS, Android and more; mobile-mcp, whose README has setup steps for the most MCP clients.
+- **An AI agent on a Mac.** Appium MCP if you already use Appium; agent-device if you want one tool for iOS, Android and more; mobile-mcp, whose README has setup steps for the most MCP clients. To install nothing on the phone, mirroir-mcp works through macOS iPhone Mirroring.
 - **No Mac.** pymobiledevice3 documents taps, drags and hardware buttons (`developer core-device hid tap`) from Linux or Windows, with Developer Mode on and no WebDriverAgent. With no computer at all, the ESP32 iPhone Agent sees the screen over AirPlay and taps as a USB or Bluetooth HID device.
 - **Python scripts.** facebook-wda for taps and the element tree once WebDriverAgent is running; pymobiledevice3 for apps, logs, files, screenshots and raw HID input.
 - **Just trying it out.** Follow [Getting started](getting-started.md): WebDriverAgent and `curl`, nothing else.
