@@ -52,18 +52,21 @@ Simulators are easy to script. Real devices are not: they need signing, pairing,
 - [agent-device](https://github.com/callstack/agent-device) - CLI, MCP server and Node.js API from Callstack for agents to drive and verify apps on physical devices, locally or in CI.
 - [Appium MCP](https://github.com/appium/appium-mcp) - Appium's MCP server; one tool downloads and signs WebDriverAgent for a real iPhone.
 - [Midscene](https://github.com/web-infra-dev/midscene) - Vision-driven automation that describes steps in natural language; drives iOS devices through WebDriverAgent.
+- [mirroir-mcp](https://github.com/jfarcand/mirroir-mcp) - MCP server that drives a real iPhone through macOS iPhone Mirroring (macOS 15 or later), with nothing installed on the phone.
 - [ESP32 iPhone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) - A $7 ESP32-S3 board sees the screen over AirPlay and taps as a USB or Bluetooth HID device, so a vision model can use an iPhone with no Mac, developer account or WebDriverAgent.
 
 ## Client libraries
 
 - [facebook-wda](https://github.com/openatx/facebook-wda) - Python client for WebDriverAgent, for scripts that don't need the whole Appium stack.
 - [Appium Python client](https://github.com/appium/python-client) - Official Python client for Appium servers.
+- [Appium Java client](https://github.com/appium/java-client) - Official Java client for Appium servers; `IOSDriver` drives devices through the XCUITest driver.
 
 ## Device farms and test runners
 
 - [GADS](https://github.com/shamanec/GADS) - Self-hosted device farm for remote control and Appium runs on real iOS and Android devices, built on go-ios.
 - [mcloud](https://github.com/zebrunner/mcloud) - Self-hosted device farm for Appium tests and remote manual access to physical iOS and Android devices.
 - [xctestrunner](https://github.com/google/xctestrunner) - Runs prebuilt XCTest and XCUITest bundles on a simulator or a real device, without the Xcode project.
+- [maestro-runner](https://github.com/devicelab-dev/maestro-runner) - Runs Maestro YAML flows on physical iPhones through WebDriverAgent, which Maestro itself doesn't support yet.
 - [Appium device farm](https://github.com/AppiumTestDistribution/appium-device-farm) - Appium plugin that pools the real iOS and Android devices attached to one or more hosts and gives each session a free one; version 12 removed its manual remote control.
 
 ## Performance and debugging
@@ -103,7 +106,7 @@ Lessons that the tools' docs tend to leave out.
 
 Popular tools that people often expect to work on physical iPhones, but don't yet. Each one says so in its README.
 
-- [Maestro](https://github.com/mobile-dev-inc/Maestro) - Flows run on the iOS Simulator; physical iOS devices are not yet supported.
+- [Maestro](https://github.com/mobile-dev-inc/Maestro) - Flows run on the iOS Simulator; physical iOS devices are not yet supported. maestro-runner, listed above, runs the same flows on devices.
 - [Detox](https://github.com/wix/Detox) - Runs on Android devices, but on iOS only in the Simulator.
 - [mobile-use](https://github.com/minitap-ai/mobile-use) - AI agent for phones; supports physical Android devices but not yet physical iPhones.
 
