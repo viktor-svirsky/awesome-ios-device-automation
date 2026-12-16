@@ -67,7 +67,7 @@ If the line shows the device's Wi-Fi address and the Mac can reach it, use it as
 WDA=http://192.168.1.20:8100
 ```
 
-WebDriverAgent prints `127.0.0.1` when the device has no Wi-Fi IPv4 address. In that case, or when the Wi-Fi address isn't reachable from the Mac, you don't need iproxy on macOS: Xcode keeps a tunnel to each paired device, and its name resolves to an IPv6 address:
+WebDriverAgent prints `127.0.0.1` when the device has no Wi-Fi IPv4 address. In that case, or when the Wi-Fi address isn't reachable from the Mac, on iOS 17 or later you don't need iproxy on macOS: Xcode keeps a tunnel to each paired device, and its name resolves to an IPv6 address:
 
 ```sh
 dscacheutil -q host -a name <UDID>.coredevice.local
