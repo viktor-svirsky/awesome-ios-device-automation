@@ -7,7 +7,7 @@ You need a Mac with Xcode, the device, and a cable for the first run. The HTTP s
 ## 1. Prepare the device
 
 1. Connect the device to the Mac, unlock it and tap **Trust**.
-2. Turn on Developer Mode: Settings → Privacy & Security → Developer Mode ([Apple's guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)). The switch only appears after the device has been connected to Xcode once. The device restarts; after it does, confirm the alert with **Turn On** and your passcode.
+2. Turn on Developer Mode: Settings → Privacy & Security → Developer Mode ([Apple's guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)). The switch only appears once you have started pairing the device with a Mac, or paired it before. Tap **Restart** in the alert; after the restart, swipe up, tap **Enable** and enter your passcode.
 3. Turn on UI automation: Settings → Developer → **Enable UI Automation**. Without it, WebDriverAgent can't drive the screen.
 4. In Xcode → Settings → Accounts, add your Apple ID. A free account works, with limits: 3 apps per device and builds that expire after 7 days.
 
