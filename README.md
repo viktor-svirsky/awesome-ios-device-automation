@@ -98,7 +98,7 @@ Lessons that the tools' docs tend to leave out.
 
 **On macOS, WebDriverAgent is reachable without iproxy.** WebDriverAgent logs `127.0.0.1:8100` when the device has no Wi-Fi IPv4 address. It is still reachable, as it is when its Wi-Fi address isn't, through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
 
-**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had, and ending the session terminates it. Pass `"forceAppLaunch": false` and `"shouldTerminateApp": false` with it, or open the session without `bundleId` and bring the app forward with `POST /session/<id>/wda/apps/activate`.
+**Starting a WebDriverAgent session with `bundleId` relaunches the app.** A running app is killed and started again, which drops whatever state it had, and ending the session terminates it. Pass `"forceAppLaunch": false` and `"shouldTerminateApp": false` with it, or open the session without `bundleId` and bring the app forward with `POST /session/<id>/wda/apps/activate`. Through Appium, `appium:noReset: true` turns both defaults off.
 
 **Tap by accessibility ID, not by coordinates.** A notification banner can arrive between your screenshot and your tap and open another app. Find elements by accessibility ID and check the active app after each step.
 
