@@ -83,7 +83,11 @@ Lessons that the tools' docs tend to leave out.
 
 **Free Apple IDs are limited.** A free team can have only 3 apps installed per device and its builds expire after 7 days, and WebDriverAgent counts as one app. Use a paid team for anything long-running.
 
-**Keep the bundle ID stable.** Changing WebDriverAgent's bundle ID forces new provisioning; reuse one your team already has a profile for.
+**Turn on Enable UI Automation.** Besides Developer Mode, a device needs Settings → Developer → Enable UI Automation before WebDriverAgent can drive it; see Appium's device setup under [Documentation](#documentation).
+
+**Developer services need the developer disk image.** Screenshots, location simulation and process monitoring fail until it is mounted; Xcode does it when the device is first used for development, and `pymobiledevice3 mounter auto-mount` does it without Xcode.
+
+**Pick a unique bundle ID, then keep it.** Bundle IDs are global, so a sample ID copied from a guide is often already registered to someone else's team. Changing WebDriverAgent's bundle ID later forces new provisioning; reuse one your team already has a profile for.
 
 **On macOS, WebDriverAgent is reachable without iproxy.** WebDriverAgent logs `127.0.0.1:8100` when the device has no Wi-Fi IPv4 address. It is still reachable, as it is when its Wi-Fi address isn't, through Xcode's CoreDevice tunnel: resolve `<UDID>.coredevice.local` (for example with `dscacheutil -q host -a name`) and use that IPv6 address with port 8100.
 
